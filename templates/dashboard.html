@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Northgate Trading</title><style>body{font-family:system-ui,sans-serif;max-width:860px;margin:2rem auto;padding:0 1rem;color:#1c2733}h1{font-size:1.5rem}h2{font-size:1.1rem;margin-top:1.6rem}table{border-collapse:collapse;width:100%}th,td{border:1px solid #c9d2db;padding:.4rem .6rem;text-align:left}th{background:#eef2f6}button{padding:.4rem .8rem;margin:.2rem .2rem .2rem 0}label{display:inline-block;margin:.3rem .8rem .3rem 0}[role=alert]{background:#fde8e8;border-left:4px solid #b42318;padding:.6rem .8rem}.note{color:#55636f;font-size:.9rem}</style></head><body>
+<h1>Northgate Trading</h1>
+<p class="note">Fictional firm, fake money. Practice build: {{ s.build }}. <a href="/log">System log</a></p>
+{% for a in s.alerts %}<p role="alert">{{ a }}</p>{% endfor %}
+{% if s.message %}<p role="status">{{ s.message }}</p>{% endif %}
+<p>Trading: <strong data-testid="trading">{{ s.trading }}</strong></p>
+<p>Position: <strong data-testid="position">${{ "{:,}".format(s.position) }}</strong> (limit ${{ "{:,}".format(limit) }})</p>
+<form method="post">
+<button formaction="/deploy">Deploy version 2.0</button>
+<button formaction="/open">Open trading</button>
+<button formaction="/rollback">Remove version 2.0</button>
+<button formaction="/reset">Start again</button></form>
+<h2>Send an order</h2>
+<form method="post" action="/order">
+<label>Choose server <select name="server">{% for x in servers %}<option>{{ x }}</option>{% endfor %}</select></label>
+<label>Shares <input name="shares" type="number" min="1" value="100" required></label>
+<button>Send order</button></form>
+<h2>Orders</h2>
+<table aria-label="Orders"><thead><tr><th>Server</th><th>Ordered</th><th>Bought</th><th>Program</th></tr></thead><tbody>
+{% for o in s.orders %}<tr data-testid="order"><td>{{ o.server }}</td><td>{{ o.ordered }}</td><td data-testid="bought">{{ o.bought }}</td><td data-testid="program">{{ o.program }}</td></tr>{% endfor %}</tbody></table>
+<h2>Servers</h2>
+<table aria-label="Servers"><thead><tr><th>Server</th><th>Version</th></tr></thead><tbody>
+{% for x in servers %}<tr><td>{{ x }}</td><td data-testid="version">{{ s.versions[x] }}</td></tr>{% endfor %}</tbody></table>
+</body></html>
